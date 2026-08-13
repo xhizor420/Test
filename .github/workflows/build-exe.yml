@@ -1,0 +1,37 @@
+name: Build Normalizer.exe
+
+on:
+  push:
+    paths:
+      - "normalizer.py"
+      - ".github/workflows/build-exe.yml"
+  workflow_dispatch: {}
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyInstaller
+        run: pip install pyinstaller
+
+      - name: Build Normalizer.exe
+        run: pyinstaller --onefile --console --name Normalizer normalizer.py
+
+      - name: Smoke test the exe (should report the missing Songs folder, not crash)
+        shell: bash
+        run: |
+          out="$(./dist/Normalizer.exe < /dev/null || true)"
+          echo "$out"
+          echo "$out" | grep -q "couldn't find a 'Songs' folder"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Normalizer-windows-exe
+          path: dist/Normalizer.exe
+          if-no-files-found: error

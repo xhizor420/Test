@@ -1,7 +1,9 @@
 @echo off
 setlocal
 
-REM Clone Hero Song Volume Normalizer - Windows launcher.
+REM Normalizer for Clone Hero - Windows launcher for the Python version.
+REM If you have Normalizer.exe, you don't need this - just run the exe.
+REM This is for running normalizer.py directly if you have Python installed.
 REM Double-click this file. It runs normalizer.py in this same folder.
 
 cd /d "%~dp0"

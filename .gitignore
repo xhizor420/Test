@@ -1,6 +1,12 @@
 __pycache__/
 *.pyc
 normalizer_cache.json
-normalizer_errors.log
+normalizer_config.ini
+crash_log.txt
 Songs/
-Songs_Backup/
+Normalized/
+
+# PyInstaller build output (built by CI, or locally if you build it yourself)
+build/
+dist/
+*.spec
