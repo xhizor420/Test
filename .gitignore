@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+normalizer_cache.json
+normalizer_errors.log
+Songs/
+Songs_Backup/
