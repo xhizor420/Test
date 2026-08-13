@@ -30,8 +30,23 @@ jobs:
           echo "$out"
           echo "$out" | grep -q "couldn't find a 'Songs' folder"
 
+      - name: Fetch FFmpeg + FFprobe so the download is self-contained
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip" -OutFile ffmpeg.zip
+          Expand-Archive ffmpeg.zip -DestinationPath ffmpeg_extracted
+          $ffmpeg = Get-ChildItem -Path ffmpeg_extracted -Recurse -Filter ffmpeg.exe | Select-Object -First 1
+          $ffprobe = Get-ChildItem -Path ffmpeg_extracted -Recurse -Filter ffprobe.exe | Select-Object -First 1
+          Copy-Item $ffmpeg.FullName -Destination dist/ffmpeg.exe
+          Copy-Item $ffprobe.FullName -Destination dist/ffprobe.exe
+          "Bundled FFmpeg build: https://www.gyan.dev/ffmpeg/builds/ (essentials, GPL). Source: https://ffmpeg.org/" | Out-File dist/FFMPEG-LICENSE.txt
+
       - uses: actions/upload-artifact@v4
         with:
-          name: Normalizer-windows-exe
-          path: dist/Normalizer.exe
+          name: Normalizer-for-Clone-Hero
+          path: |
+            dist/Normalizer.exe
+            dist/ffmpeg.exe
+            dist/ffprobe.exe
+            dist/FFMPEG-LICENSE.txt
           if-no-files-found: error
